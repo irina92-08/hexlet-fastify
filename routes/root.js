@@ -1,0 +1,12 @@
+export default async function (fastify, opts) {
+  fastify.get('/', async function (request, reply) {
+    return 'Hello Words!'
+  })
+    fastify.get('/users', async function (request, reply) {
+    return 'GET /users'
+  })
+
+  fastify.post('/users', async function (request, reply) {
+    return 'POST /users'
+  })
+}
