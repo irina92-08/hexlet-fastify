@@ -9,4 +9,8 @@ export default async function (fastify, opts) {
   fastify.post('/users', async function (request, reply) {
     return 'POST /users'
   })
+  fastify.get('/hello', async function (request, reply) {
+    const name = request.query.name
+    return(`Hello ${name || 'World'}!`)
+  })
 }
