@@ -9,8 +9,13 @@ export default async function (fastify, opts) {
   fastify.post('/users', async function (request, reply) {
     return 'POST /users'
   })
+
   fastify.get('/hello', async function (request, reply) {
     const name = request.query.name
     return(`Hello ${name || 'World'}!`)
+  })
+  
+  fastify.get('/users/:userId/post/:postId', (req, res) => {
+  res.send(`User ID: ${req.params.userId}; Lesson ID: ${req.params.postId}`)
   })
 }
